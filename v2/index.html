@@ -60,8 +60,10 @@ header .btn{padding:9px 18px;font-size:14px}
 .ride .txt h2{font-size:clamp(26px,5vw,52px);text-transform:uppercase}
 .ride .txt p{color:#cfcabd;max-width:46ch;margin:10px auto 0;font-size:clamp(13px,1.5vw,16px)}
 .ride .rider{position:absolute;bottom:calc(16svh + 3px);left:0;width:min(640px,86vw);will-change:transform;filter:drop-shadow(0 24px 24px #000a)}
-.ride .rider .frame{position:relative}
-.ride .rider img{width:100%}
+.ride .rider .stack{position:relative}
+.ride .rider .ly{display:block;width:100%}
+.ride .rider .wheel{position:absolute;will-change:transform}
+.ride .rider .occ{position:absolute;inset:0;width:100%;pointer-events:none}
 .ride .spec{position:absolute;bottom:6svh;left:0;right:0;display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:13px;color:#d8d4c8}
 .ride .spec b{color:var(--y);font-size:17px;display:block}
 
@@ -143,7 +145,14 @@ footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:700;fon
   <div class="stripes" aria-hidden="true"></div>
   <div class="txt"><h2>V40 <em>PRO</em></h2><p>Bike elétrica dobrável com pneus largos (fat tire) e bateria inow. Acompanhe ela cruzar a página.</p></div>
   <div class="road" aria-hidden="true"></div>
-  <div class="rider" id="rider"><div class="frame"><img src="img/v40_b.webp" alt="V40 PRO elétrica de perfil" width="1376" height="768"></div></div>
+  <div class="rider" id="rider">
+   <div class="stack" id="rstack" style="--fx:.726;--fy:.695;--fr:.1126;--rx:.3205;--ry:.698;--rr:.109">
+    <img class="ly frame" src="img/r_frame.png" alt="V40 PRO elétrica de perfil" width="1376" height="768">
+    <img class="ly wheel wf" id="wf" src="img/r_wf.png" alt="" aria-hidden="true">
+    <img class="ly wheel wr" id="wr" src="img/r_wr.png" alt="" aria-hidden="true">
+    <img class="ly occ" src="img/r_occ.png" alt="" aria-hidden="true">
+   </div>
+  </div>
   <div class="spec"><div><b>fat tire</b>pneus largos</div><div><b>inow</b>bateria</div><div><b>dobrável</b>quadro compacto</div></div>
  </div>
 </section>
@@ -214,6 +223,12 @@ setTimeout(function(){var p=document.getElementById('pre');p.classList.add('go')
 
 var hero=document.querySelector('.hero .stripes'),hb=document.getElementById('herobike');
 var ride=document.getElementById('ride'),rider=document.getElementById('rider'),rstripes=ride.querySelector('.stripes');
+var rstack=document.getElementById('rstack'),wf=document.getElementById('wf'),wr=document.getElementById('wr');
+function geom(){var cs=getComputedStyle(rstack);return{fx:parseFloat(cs.getPropertyValue('--fx')),fy:parseFloat(cs.getPropertyValue('--fy')),fr:parseFloat(cs.getPropertyValue('--fr')),rx:parseFloat(cs.getPropertyValue('--rx')),ry:parseFloat(cs.getPropertyValue('--ry')),rr:parseFloat(cs.getPropertyValue('--rr'))}}
+function layWheels(){var g=geom(),W=rstack.offsetWidth,H=rstack.offsetHeight;
+ wf.style.width=(g.fr*2*100)+'%';wf.style.left=((g.fx-g.fr)*100)+'%';wf.style.top=((g.fy*H-g.fr*W)/H*100)+'%';
+ wr.style.width=(g.rr*2*100)+'%';wr.style.left=((g.rx-g.rr)*100)+'%';wr.style.top=((g.ry*H-g.rr*W)/H*100)+'%'}
+addEventListener('resize',layWheels);addEventListener('load',layWheels);layWheels();
 var gals=[].slice.call(document.querySelectorAll('.gal'));
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function frame(){
@@ -226,6 +241,9 @@ function frame(){
   var vw=innerWidth,w=rider.offsetWidth;
   var x=-w*1.05+p*(vw+w*2.1);
   rider.style.transform='translateX('+x+'px) rotate('+(-4+p*8)+'deg)';
+  var g=geom(),degF=x/(g.fr*w)*57.2958,degR=x/(g.rr*w)*57.2958;
+  wf.style.transform='rotate('+degF+'deg)';
+  wr.style.transform='rotate('+degR+'deg)';
   rstripes.style.transform='translateX('+(-p*60)+'%)';
   gals.forEach(function(g){
    var b=g.getBoundingClientRect();
