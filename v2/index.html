@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Garage Bike | Bicicletas e elétricas em Icaraí, Niterói (demo)</title>
+<meta name="description" content="Garage Bike: mais de 9 anos em Icaraí, Niterói. Bicicletas, elétricas, peças, acessórios e serviços. Demo criada pela Próxima IA.">
+<link rel="canonical" href="https://proximaia-30.github.io/garage-bike-demo/">
+<meta property="og:title" content="Garage Bike | Icaraí, Niterói">
+<meta property="og:description" content="Bicicletas, elétricas, peças e serviços. Mais de 9 anos de tradição em Icaraí.">
+<meta property="og:url" content="https://proximaia-30.github.io/garage-bike-demo/">
+<meta property="og:image" content="https://proximaia-30.github.io/garage-bike-demo/img/v40_a.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--y:#FFC20E;--k:#0b0b0b;--k2:#151515;--w:#f5f2ea}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--k);color:var(--w);font-family:Archivo,system-ui,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.big{font-family:'Archivo Black',Archivo,system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+em{font-style:normal;color:var(--y)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#111;font-weight:800;padding:13px 24px;border-radius:99px;text-decoration:none;border:0;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.tag{position:absolute;left:12px;bottom:12px;background:#000a;color:#fffc;font-size:10px;padding:4px 9px;border-radius:99px;letter-spacing:.4px}
+
+/* entry */
+#pre{position:fixed;inset:0;z-index:200;background:var(--k);display:grid;place-items:center;transition:opacity .6s}
+#pre .stripes{position:absolute;inset:-40%;background:repeating-linear-gradient(115deg,transparent 0 90px,#FFC20E 90px 130px);opacity:0;transform:translateX(-30%)}
+#pre.go .stripes{animation:sweep 1s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes sweep{0%{opacity:0;transform:translateX(-30%)}20%{opacity:.9}100%{opacity:0;transform:translateX(30%)}}
+#pre img{width:min(300px,64vw);filter:drop-shadow(0 8px 40px #FFC20E55);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+#pre.done{opacity:0;pointer-events:none}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;background:#0b0b0bd9;backdrop-filter:blur(10px);border-bottom:2px solid var(--y)}
+header .lg img{height:40px;width:auto}
+header .btn{padding:9px 18px;font-size:14px}
+
+/* hero */
+.hero{min-height:100svh;position:relative;display:grid;align-content:center;justify-items:center;text-align:center;padding:110px 5vw 60px;overflow:hidden}
+.hero .stripes{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,transparent 0 110px,#FFC20E14 110px 150px);will-change:transform}
+.hero .glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,#FFC20E33,#0000 70%);top:52%;left:50%;transform:translate(-50%,-50%);filter:blur(10px)}
+.hero .lg2{position:relative;width:min(340px,58vw);filter:drop-shadow(0 10px 50px #FFC20E66)}
+.hero h1{position:relative;margin-top:26px;font-size:clamp(30px,6vw,64px);line-height:1.02;text-transform:uppercase}
+.hero p.sub{position:relative;margin-top:14px;max-width:52ch;color:#d8d4c8;font-size:clamp(14px,1.6vw,17px)}
+.hero .cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;color:var(--y);text-transform:uppercase;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+.hero .bike{position:relative;margin-top:34px;width:min(760px,92vw);will-change:transform;filter:drop-shadow(0 30px 40px #000c)}
+.hero .bike img{border-radius:22px;border:2px solid #ffc20e44}
+
+/* ride scene (sticky) */
+.ride{height:340vh;position:relative}
+.ride .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:end}
+.ride .stripes{position:absolute;inset:-25%;background:repeating-linear-gradient(115deg,transparent 0 130px,#FFC20E1f 130px 175px);will-change:transform}
+.ride .road{position:absolute;left:0;right:0;bottom:16svh;height:3px;background:linear-gradient(90deg,#0000,var(--y),#0000)}
+.ride .txt{position:absolute;top:12svh;left:0;right:0;text-align:center;padding:0 6vw}
+.ride .txt h2{font-size:clamp(26px,5vw,52px);text-transform:uppercase}
+.ride .txt p{color:#cfcabd;max-width:46ch;margin:10px auto 0;font-size:clamp(13px,1.5vw,16px)}
+.ride .rider{position:absolute;bottom:calc(16svh + 3px);left:0;width:min(640px,86vw);will-change:transform;filter:drop-shadow(0 24px 24px #000a)}
+.ride .rider .frame{position:relative}
+.ride .rider img{width:100%}
+.ride .spec{position:absolute;bottom:6svh;left:0;right:0;display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:13px;color:#d8d4c8}
+.ride .spec b{color:var(--y);font-size:17px;display:block}
+
+/* catalog scenes */
+section.cat{padding:14vh 5vw}
+.scene{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;margin:0 auto 16vh;max-width:1200px}
+.scene:nth-child(even){grid-template-columns:1fr 1.15fr}
+.scene:nth-child(even) .gal{order:2}
+.gal{position:relative;will-change:transform;border-radius:22px;overflow:hidden;border:2px solid #ffc20e3a;box-shadow:0 30px 60px #0009}
+.gal img{width:100%;height:auto}
+.gal .b{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.gal.flip .b{opacity:1}
+.info .kicker{color:var(--y);text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:800}
+.info h3{font-size:clamp(26px,4vw,44px);margin:8px 0 12px;text-transform:uppercase}
+.info p{color:#d8d4c8;max-width:44ch}
+.info ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:6px 0 16px;color:#d8d4c8;font-size:14px}
+.info ul li{border-left:3px solid var(--y);padding-left:10px}
+.info .btn{margin-top:16px}
+.info .hint{margin-top:10px;font-size:12px;color:#8f8b80}
+h2.sec{font-size:clamp(28px,5vw,56px);text-transform:uppercase;text-align:center;margin-bottom:8px}
+p.leadC{text-align:center;color:#cfcabd;max-width:56ch;margin:0 auto 8vh}
+
+/* store + footer */
+.loja{padding:14vh 5vw;text-align:center;position:relative;overflow:hidden}
+.loja .big{font-size:clamp(70px,16vw,170px);color:var(--y);line-height:.95}
+.loja h2{font-size:clamp(24px,4.6vw,46px);text-transform:uppercase}
+.loja p{margin:16px auto 0;max-width:52ch;color:#d8d4c8}
+.loja .btn{margin-top:26px}
+.rib{background:var(--y);color:#111;font-weight:900;overflow:hidden;white-space:nowrap;padding:12px 0;text-transform:uppercase;font-size:15px}
+.rib div{display:inline-block;animation:mq 22s linear infinite}
+.rib span{margin:0 14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{background:var(--y);color:#111;padding:50px 4vw 130px;text-align:center}
+footer .logo img{height:52px;width:auto;margin:0 auto}
+footer .soc{display:flex;gap:14px;justify-content:center;margin:18px 0}
+footer .soc a{width:44px;height:44px;border-radius:50%;background:#111;display:grid;place-items:center}
+footer .soc svg{width:22px;height:22px;fill:var(--y)}
+footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:700;font-size:12px}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 10px 26px #000a}
+.wa-fab svg{width:28px;height:28px;fill:#111}
+#ck{position:fixed;left:14px;right:90px;bottom:14px;z-index:70;background:#1b1b1b;border:2px solid var(--y);border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}
+#ck button{background:var(--y);color:#111;border:0;border-radius:99px;padding:8px 16px;font-weight:800;cursor:pointer;-webkit-appearance:none;appearance:none}
+#ck[hidden]{display:none}
+@media(max-width:820px){
+  .scene,.scene:nth-child(even){grid-template-columns:1fr}
+  .scene:nth-child(even) .gal{order:0}
+  footer{padding-bottom:220px}
+  #ck{right:14px;bottom:84px}
+  .ride .rider{width:94vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ride{height:auto}
+  .ride .stage{position:static;height:auto;padding:12vh 0}
+  .ride .rider,.ride .stripes,.gal,.hero .bike{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div id="pre"><div class="stripes"></div><img src="img/logo-sm.png" alt="Garage Bike" width="475" height="153"></div>
+<header>
+ <a class="lg" href="#topo" aria-label="Garage Bike"><img src="img/logo-sm.png" alt="Garage Bike" width="130" height="42"></a>
+ <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Garage%20Bike%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main id="topo">
+<section class="hero">
+ <div class="stripes" aria-hidden="true"></div>
+ <div class="glow" aria-hidden="true"></div>
+ <img class="lg2" src="img/logo-sm.png" alt="Garage Bike" width="475" height="153">
+ <h1>A oficina que virou <em>referência</em> em Icaraí</h1>
+ <p class="sub">Mais de 9 anos de tradição em Niterói. Bicicletas infantil e adulto, elétricas, peças, acessórios e serviços, tudo no mesmo endereço.</p>
+ <div class="bike" id="herobike"><img src="img/v40_a.webp" alt="Bicicleta elétrica V40 PRO" width="1376" height="768" fetchpriority="high"><span class="tag">imagem ilustrativa</span></div>
+ <div class="cue">Role para acelerar</div>
+</section>
+
+<section class="ride" id="ride">
+ <div class="stage">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="txt"><h2>V40 <em>PRO</em></h2><p>Bike elétrica dobrável com pneus largos (fat tire) e bateria inow. Acompanhe ela cruzar a página.</p></div>
+  <div class="road" aria-hidden="true"></div>
+  <div class="rider" id="rider"><div class="frame"><img src="img/v40_b.webp" alt="V40 PRO elétrica de perfil" width="1376" height="768"></div></div>
+  <div class="spec"><div><b>fat tire</b>pneus largos</div><div><b>inow</b>bateria</div><div><b>dobrável</b>quadro compacto</div></div>
+ </div>
+</section>
+
+<div class="rib" aria-hidden="true"><div><span>Infantil</span>★<span>Adulto</span>★<span>Elétrica</span>★<span>Peças</span>★<span>Acessórios</span>★<span>Serviços</span>★<span>Infantil</span>★<span>Adulto</span>★<span>Elétrica</span>★<span>Peças</span>★<span>Acessórios</span>★<span>Serviços</span>★</div></div>
+
+<section class="cat" id="eletricas">
+ <h2 class="sec">Linha <em>elétrica</em></h2>
+ <p class="leadC">Modelos que a loja divulga no Instagram. Chame no WhatsApp e confirme cor e disponibilidade.</p>
+
+ <article class="scene" data-ride>
+  <div class="gal"><img src="img/scooter_a.webp" alt="Scooter elétrica retrô 800W em 3/4" width="1376" height="768" loading="lazy"><img class="b" src="img/scooter_b.webp" alt="Scooter elétrica retrô 800W de perfil" width="1376" height="768" loading="lazy"><span class="tag">imagem ilustrativa</span></div>
+  <div class="info"><div class="kicker">Scooter elétrica</div><h3>Retrô 800W</h3>
+   <ul><li>Bateria LFP removível</li><li>Até 60 km</li><li>Até 32 km/h</li><li>Carga de 6 a 8 h</li><li>Painel digital</li><li>Bluetooth e USB</li><li>Alarme</li><li>Trava de guidão</li></ul>
+   <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20scooter%20el%C3%A9trica%20retr%C3%B4%20800W." target="_blank" rel="noopener">Quero a Retrô 800W</a><div class="hint">Toque na imagem para ver outro ângulo.</div></div>
+ </article>
+
+ <article class="scene" data-ride>
+  <div class="gal"><img src="img/cavaletta_a.webp" alt="Triciclo elétrico Cavaletta T3 em 3/4" width="1376" height="768" loading="lazy"><img class="b" src="img/cavaletta_b.webp" alt="Triciclo elétrico Cavaletta T3 de perfil" width="1376" height="768" loading="lazy"><span class="tag">imagem ilustrativa</span></div>
+  <div class="info"><div class="kicker">Triciclo elétrico</div><h3>Cavaletta T3</h3>
+   <ul><li>1000W</li><li>30 km/h</li><li>Até 50 km</li><li>60V 20Ah</li><li>Freio a disco e tambor</li><li>Até 150 kg</li><li>Alarme</li><li>Sem CNH nem emplacamento</li></ul>
+   <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20triciclo%20el%C3%A9trico%20Cavaletta%20T3." target="_blank" rel="noopener">Quero a Cavaletta T3</a><div class="hint">Toque na imagem para ver outro ângulo.</div></div>
+ </article>
+</section>
+
+<section class="cat" id="bikes">
+ <h2 class="sec">Para <em>pedalar</em></h2>
+ <p class="leadC">Do passeio na orla ao primeiro mountain bike.</p>
+ <article class="scene" data-ride>
+  <div class="gal"><img src="img/tuff25_a.webp" alt="Bicicleta Vikingx Tuff 25 em 3/4" width="1376" height="768" loading="lazy"><img class="b" src="img/tuff25_b.webp" alt="Bicicleta Vikingx Tuff 25 de perfil" width="1376" height="768" loading="lazy"><span class="tag">imagem ilustrativa</span></div>
+  <div class="info"><div class="kicker">Mountain bike</div><h3>Vikingx Tuff 25</h3>
+   <p>Mountain bike Vikingx na versão magenta, com freio a disco.</p>
+   <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Vikingx%20Tuff%2025." target="_blank" rel="noopener">Quero a Tuff 25</a><div class="hint">Toque na imagem para ver outro ângulo.</div></div>
+ </article>
+ <article class="scene" data-ride>
+  <div class="gal"><img src="img/praiana_a-sm.webp" alt="Bicicleta praiana azul com pneus creme" width="600" height="672" loading="lazy" style="aspect-ratio:16/9"><img class="b" src="img/praiana_b-sm.webp" alt="Bicicleta praiana azul de perfil" width="600" height="672" loading="lazy" style="aspect-ratio:16/9;object-fit:contain"><span class="tag">imagem ilustrativa</span></div>
+  <div class="info"><div class="kicker">Passeio</div><h3>Praiana azul</h3>
+   <p>Beach cruiser azul-claro com pneus creme, para a orla de Icaraí.</p>
+   <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20bicicleta%20praiana%20azul." target="_blank" rel="noopener">Quero a praiana</a><div class="hint">Toque na imagem para ver outro ângulo.</div></div>
+ </article>
+</section>
+
+<section class="loja" id="loja">
+ <div class="big">9+</div>
+ <h2>anos de <em>tradição</em></h2>
+ <p><b>Garage Bike</b><br>Av. Roberto Silveira, nº 196, Icaraí, Niterói</p>
+ <p>Infantil, adulto, elétrica, peças, acessórios e serviços em um lugar só.</p>
+ <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Garage%20Bike." target="_blank" rel="noopener">Falar no WhatsApp</a>
+</section>
+</main>
+
+<footer>
+ <div class="logo"><img src="img/logo-sm.png" alt="Garage Bike" width="168" height="54"></div>
+ <div class="soc">
+  <a href="https://wa.me/5521992432404" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-3.7-.9-3.1-1.3-5.1-4.6-5.3-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.7.8 2 .9.3.2.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
+  <a href="https://www.instagram.com/garagebike_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 5.5a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+ </div>
+ <small>Demo criada pela Próxima IA. Imagens geradas por IA, ilustrativas. Garage Bike, Av. Roberto Silveira, 196, Icaraí, Niterói. Esta página usa apenas cookies essenciais e respeita a LGPD.</small>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Garage%20Bike." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-3.7-.9-3.1-1.3-5.1-4.6-5.3-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.7.8 2 .9.3.2.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
+<div id="ck" hidden><span>Usamos apenas cookies essenciais, conforme a LGPD. Sem rastreamento nesta demo.</span><button id="ckb">Entendi</button></div>
+
+<script>
+(function(){
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(function(){var p=document.getElementById('pre');p.classList.add('go');setTimeout(function(){p.classList.add('done')},red?0:1000)},red?0:500);
+
+var hero=document.querySelector('.hero .stripes'),hb=document.getElementById('herobike');
+var ride=document.getElementById('ride'),rider=document.getElementById('rider'),rstripes=ride.querySelector('.stripes');
+var gals=[].slice.call(document.querySelectorAll('.gal'));
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function frame(){
+ var y=scrollY,vh=innerHeight;
+ if(!red){
+  hero.style.transform='translateY('+(y*.22)+'px)';
+  hb.style.transform='translateY('+(y*-.06)+'px) rotate('+(y*.004)+'deg)';
+  var r=ride.getBoundingClientRect(),total=ride.offsetHeight-vh;
+  var p=clamp(-r.top/total,0,1);
+  var vw=innerWidth,w=rider.offsetWidth;
+  var x=-w*1.05+p*(vw+w*2.1);
+  rider.style.transform='translateX('+x+'px) rotate('+(-4+p*8)+'deg)';
+  rstripes.style.transform='translateX('+(-p*60)+'%)';
+  gals.forEach(function(g){
+   var b=g.getBoundingClientRect();
+   var pr=clamp((vh-b.top)/(vh+b.height),0,1);
+   g.style.transform='translateX('+((pr-.5)*-70)+'px) rotate('+((pr-.5)*2.2)+'deg)';
+  });
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+gals.forEach(function(g){g.addEventListener('click',function(){g.classList.toggle('flip')})});
+
+var ck=document.getElementById('ck');
+try{if(!localStorage.getItem('gb_ck'))ck.hidden=false}catch(e){ck.hidden=false}
+document.getElementById('ckb').onclick=function(){ck.hidden=true;ck.style.display='none';try{localStorage.setItem('gb_ck','1')}catch(e){}};
+})();
+</script>
+</body>
+</html>
