@@ -62,7 +62,7 @@ header .btn{padding:9px 18px;font-size:14px}
 .ride .rider{position:absolute;bottom:calc(16svh + 3px);left:0;width:min(640px,86vw);will-change:transform;filter:drop-shadow(0 24px 24px #000a)}
 .ride .rider .stack{position:relative}
 .ride .rider .ly{display:block;width:100%;height:auto}
-.ride .rider .wheel{position:absolute;will-change:transform}
+.ride .rider .wheel{position:absolute;will-change:transform;border-radius:50%;-webkit-transform-origin:50% 50%;transform-origin:50% 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .ride .rider .occ{position:absolute;inset:0;width:100%;pointer-events:none}
 .ride .spec{position:absolute;bottom:11svh;left:0;right:0;display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:13px;color:#d8d4c8}
 .ride .spec b{color:var(--y);font-size:17px;display:block}
@@ -74,8 +74,11 @@ section.cat{padding:14vh 5vw;overflow-x:clip}
 .scene:nth-child(even) .gal{order:2}
 .gal{position:relative;will-change:transform;border-radius:22px;overflow:hidden;border:2px solid #ffc20e3a;box-shadow:0 30px 60px #0009}
 .gal img{width:100%;height:auto}
-.gal .b{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.gal .b{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;-webkit-transition:opacity .35s;transition:opacity .35s}
 .gal.flip .b{opacity:1}
+.gal img:not(.b){transition:opacity .35s}
+.gal.flip img:not(.b){opacity:0}
+.gal{background:#0b0b0b}
 .info .kicker{color:var(--y);text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:800}
 .info h3{font-size:clamp(26px,4vw,44px);margin:8px 0 12px;text-transform:uppercase}
 .info p{color:#d8d4c8;max-width:44ch}
@@ -113,7 +116,7 @@ footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:700;fon
   .scene:nth-child(even) .gal{order:0}
   footer{padding-bottom:220px}
   #ck{right:14px;bottom:84px}
-  .ride .rider{width:94vw}
+  .ride .rider{width:94vw;-webkit-filter:none;filter:none}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -189,7 +192,7 @@ footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:700;fon
    <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Vikingx%20Tuff%2025." target="_blank" rel="noopener">Quero a Tuff 25</a><div class="hint">Toque na imagem para ver outro ângulo.</div></div>
  </article>
  <article class="scene" data-ride>
-  <div class="gal"><img src="img/praiana_a-sm.webp" alt="Bicicleta praiana azul com pneus creme" width="600" height="672" loading="lazy" style="aspect-ratio:16/9"><img class="b" src="img/praiana_b-sm.webp" alt="Bicicleta praiana azul de perfil" width="600" height="672" loading="lazy" style="aspect-ratio:16/9;object-fit:contain"><span class="tag">imagem ilustrativa</span></div>
+  <div class="gal"><img src="img/praiana_a-sm.webp" alt="Bicicleta praiana azul com pneus creme" width="600" height="672" loading="lazy" style="aspect-ratio:16/9"><img class="b" src="img/praiana_b-sm.webp" alt="Bicicleta praiana azul de perfil" width="600" height="672" loading="lazy" style="aspect-ratio:16/9"><span class="tag">imagem ilustrativa</span></div>
   <div class="info"><div class="kicker">Passeio</div><h3>Praiana azul</h3>
    <p>Beach cruiser azul-claro com pneus creme, para a orla de Icaraí.</p>
    <a class="btn" href="https://wa.me/5521992432404?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20bicicleta%20praiana%20azul." target="_blank" rel="noopener">Quero a praiana</a><div class="hint">Toque na imagem para ver outro ângulo.</div></div>
